@@ -1,5 +1,7 @@
 # DocuMind AI – Intelligent PDF Question Answering System
 
+![DocuMind AI Overview](assets/documind-preview.png)
+
 **DocuMind AI** is a Retrieval-Augmented Generation (RAG) web application that lets you upload one or more PDF documents and ask natural-language questions grounded strictly in their contents, complete with verifiable document names, page numbers, and retrieved source excerpts.
 
 ---
@@ -47,6 +49,7 @@ documind-ai/
 │   ├── config.toml          # Dark navy/blue theme & upload limits
 │   └── secrets.toml.example # Streamlit Community Cloud secrets template
 ├── assets/
+│   ├── documind-preview.png # Project overview & dashboard preview image
 │   └── style.css            # Custom CSS3 dashboard, cards, and citation styling
 ├── data/
 │   ├── .gitkeep
@@ -176,13 +179,13 @@ ruff check .
 
 ---
 
-## Application Screenshots
+## Application Preview & Screenshots
+
+![DocuMind AI Dashboard Preview](assets/documind-preview.png)
 
 Once the app is running at `http://localhost:8501`, the dashboard presents:
 - **Sidebar Panel:** DocuMind AI logo, multi-PDF uploader, **Process & Index PDFs** button, uploaded documents list with per-document remove buttons, and adjustable Chunk Size / Overlap / Top-K sliders.
 - **Main Dashboard:** Hero header, KPI summary cards (`Uploaded Documents`, `Indexed Pages`, `FAISS Vector Chunks`, `Active LLM`, `Questions Asked`), collapsible **Inspect Extracted Document Text** preview, conversational chat bubbles, and expandable **Retrieved Source Citations** showing PDF filename, page number, similarity score, and retrieved passage text.
-
-*(Add captured PNG screenshots to a `docs/screenshots/` folder and link them here before publishing if desired.)*
 
 ---
 
