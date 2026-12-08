@@ -1,0 +1,218 @@
+/* ============================================================================
+   DocuMind AI - Dark Navy & Blue Accent Dashboard Stylesheet
+   ============================================================================ */
+
+html, body, [class*="css"] {
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Main workspace background refinement */
+[data-testid="stAppViewContainer"] {
+    background: radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.10), transparent 32%),
+                #0B1120;
+}
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #090E1A 0%, #0F172A 100%);
+    border-right: 1px solid #1E293B;
+}
+
+/* Brand Logo Box in Sidebar */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0 0.65rem 0;
+}
+
+.sidebar-logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    flex-shrink: 0;
+}
+
+.sidebar-brand-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.76rem;
+    color: #93C5FD;
+    margin: 0.15rem 0 0 0;
+}
+
+/* Hero Banner */
+.documind-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #172554 55%, #1D4ED8 100%);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    color: #FFFFFF;
+    padding: 1.45rem 1.75rem;
+    border-radius: 14px;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+}
+
+.documind-hero h1 {
+    margin: 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #F8FAFC;
+}
+
+.documind-hero p {
+    margin: 0.4rem 0 0 0;
+    font-size: 0.96rem;
+    color: #CBD5E1;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.24rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: rgba(59, 130, 246, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #DBEAFE;
+    margin-top: 0.65rem;
+}
+
+/* KPI Metric Cards */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.metric-card {
+    background: rgba(17, 28, 51, 0.88);
+    border: 1px solid #1E3A5F;
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.25);
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94A3B8;
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #F8FAFC;
+}
+
+.metric-accent {
+    color: #60A5FA;
+}
+
+/* Sidebar Document Cards */
+.doc-card {
+    background: #111C33;
+    border: 1px solid #1E293B;
+    border-left: 3px solid #3B82F6;
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.doc-card-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #F1F5F9;
+    word-break: break-word;
+}
+
+.doc-card-meta {
+    font-size: 0.74rem;
+    color: #94A3B8;
+    margin-top: 0.15rem;
+}
+
+/* Chat Message Bubbles */
+[data-testid="stChatMessage"] {
+    background-color: #111C33;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Source Citation Evidence Cards */
+.citation-card {
+    background: #0F172A;
+    border: 1px solid #1E3A5F;
+    border-left: 3px solid #38BDF8;
+    border-radius: 8px;
+    padding: 0.75rem 0.95rem;
+    margin-bottom: 0.65rem;
+}
+
+.citation-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.citation-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #93C5FD;
+}
+
+.citation-score {
+    font-size: 0.74rem;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+}
+
+.citation-excerpt {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #CBD5E1;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Welcome Card when no PDFs are uploaded */
+.welcome-card {
+    background: rgba(17, 28, 51, 0.8);
+    border: 1px dashed #334155;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.welcome-card h3 {
+    margin: 0 0 0.5rem 0;
+    color: #F8FAFC;
+    font-size: 1.15rem;
+}
+
+.welcome-card p, .welcome-card li {
+    color: #CBD5E1;
+    font-size: 0.92rem;
+}

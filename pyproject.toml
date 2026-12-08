@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+addopts = "--capture=sys"
+testpaths = ["tests"]
+
+[tool.ruff]
+exclude = [".venv", "data"]
+target-version = "py311"
