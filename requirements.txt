@@ -2,10 +2,6 @@
 # DocuMind AI - Python Dependencies
 # ==============================================================================
 
-# Use lightweight CPU-only PyTorch wheels (essential for Streamlit Cloud)
---extra-index-url https://download.pytorch.org/whl/cpu
-torch>=2.5.0
-
 # Frontend / Web UI
 streamlit>=1.55.0
 
