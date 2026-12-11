@@ -53,6 +53,7 @@ def sync_streamlit_secrets() -> None:
         "CHUNK_OVERLAP",
         "TOP_K_RESULTS",
         "MAX_FILE_SIZE_MB",
+        "PERSIST_VECTOR_STORE",
         "LOG_LEVEL",
     )
     try:
@@ -78,16 +79,17 @@ def init_session_state(settings: Settings) -> None:
             embedding_service=embedder,
             uploads_dir=settings.uploads_dir,
             vector_store_dir=settings.vector_store_dir,
-            persist=True,
+            persist=settings.persist_vector_store,
             max_file_size_bytes=settings.max_file_size_bytes,
         )
-        try:
-            manager.load_persisted_store()
-        except VectorStoreError as exc:
-            logging.getLogger("documind").warning(
-                "Skipped corrupted persisted store: %s",
-                exc,
-            )
+        if settings.persist_vector_store:
+            try:
+                manager.load_persisted_store()
+            except VectorStoreError as exc:
+                logging.getLogger("documind").warning(
+                    "Skipped corrupted persisted store: %s",
+                    exc,
+                )
         st.session_state.doc_manager = manager
 
     if "chat_history" not in st.session_state:

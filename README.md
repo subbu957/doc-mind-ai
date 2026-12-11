@@ -40,11 +40,16 @@ flowchart TD
 documind-ai/
 ├── app.py                   # Streamlit dashboard & chat UI
 ├── config.py                # Centralized environment settings & logging
+├── Dockerfile               # Always-on Docker image (Hugging Face Spaces / Render / Railway)
+├── .dockerignore            # Excludes .venv, secrets, and runtime data from Docker builds
+├── render.yaml              # One-click Render Docker web service blueprint
 ├── pyproject.toml           # Pytest & Ruff configuration
 ├── requirements.txt         # Python package dependencies
 ├── .env.example             # Local environment variable template
 ├── .gitignore               # Excludes secrets (.env, secrets.toml), .venv, and runtime data
 ├── README.md                # Documentation & deployment guide
+├── .github/workflows/
+│   └── ci.yml               # GitHub Actions lint & pytest CI workflow
 ├── .streamlit/
 │   ├── config.toml          # Dark navy/blue theme & upload limits
 │   └── secrets.toml.example # Streamlit Community Cloud secrets template
@@ -230,11 +235,24 @@ Once the app is running at `http://localhost:8501`, the dashboard presents:
 
 ### Deploying to Streamlit Community Cloud
 
-1. Push the `documind-ai` directory to a GitHub repository.
+1. Ensure the `documind-ai` codebase is pushed to GitHub (`main`).
 2. Go to [share.streamlit.io](https://share.streamlit.io) and click **New app**.
 3. Set:
-   - **Repository:** `<your-username>/documind-ai`
+   - **Repository:** `subbu957/doc-mind-ai`
    - **Branch:** `main`
-   - **Main file path:** `app.py` (or `documind-ai/app.py` if nested in a parent repo)
+   - **Main file path:** `app.py`
 4. Open **Advanced settings → Secrets** and paste the template from `.streamlit/secrets.toml.example` with your real `GEMINI_API_KEY`.
 5. Click **Deploy**. `app.py` automatically reads `st.secrets` via `sync_streamlit_secrets()` so no `.env` file is needed in cloud hosting.
+
+### Always-On Docker Deployment (Hugging Face Spaces / Render / Railway)
+
+Because Streamlit Community Cloud's free tier sleeps after periods of inactivity—and **Vercel** cannot run persistent Streamlit WebSocket servers or PyTorch/FAISS serverless bundles—use the included `Dockerfile` for always-available hosting:
+
+- **Hugging Face Spaces (Docker SDK, free tier stays warm far longer):**
+  1. Create a new Space on [huggingface.co/new-space](https://huggingface.co/new-space) and select **Docker**.
+  2. Push or sync `subbu957/doc-mind-ai` to the Space, set variable `PORT=7860` (or `app_port: 8501` in Space settings), and add `GEMINI_API_KEY` under **Settings → Variables and secrets**.
+- **Render (`render.yaml` Blueprint):**
+  1. Connect `subbu957/doc-mind-ai` on [dashboard.render.com](https://dashboard.render.com) → **New → Blueprint**.
+  2. Supply your `GEMINI_API_KEY` when prompted (`sync: false` in `render.yaml`) and deploy (`healthCheckPath: /_stcore/health`).
+
+> **Note on Vercel:** Vercel is designed for static/Next.js sites and short-lived serverless functions (250–500 MB limit), so it cannot host `streamlit run app.py` + `torch` + `faiss-cpu`. Disconnect the old Vercel Git integration if linked to avoid failed Vercel build alerts on `main`.

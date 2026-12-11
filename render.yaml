@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: documind-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: EMBEDDING_MODEL_NAME
+        value: all-MiniLM-L6-v2
+      - key: CHUNK_SIZE
+        value: "800"
+      - key: CHUNK_OVERLAP
+        value: "150"
+      - key: TOP_K_RESULTS
+        value: "4"
+      - key: MAX_FILE_SIZE_MB
+        value: "20"
+      - key: PERSIST_VECTOR_STORE
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO

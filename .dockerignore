@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+env
+.env
+.env.local
+.streamlit/secrets.toml
+__pycache__
+*.py[cod]
+.pytest_cache
+data/uploads/*
+!data/uploads/.gitkeep
+data/vector_store/*
+!data/vector_store/.gitkeep
+*.log
+.DS_Store
+Thumbs.db

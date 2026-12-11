@@ -32,6 +32,14 @@ def _get_int_env(name: str, default: int) -> int:
         return default
 
 
+def _get_bool_env(name: str, default: bool) -> bool:
+    """Safely parse a boolean environment variable with a fallback default."""
+    raw_value = os.getenv(name)
+    if raw_value is None or not raw_value.strip():
+        return default
+    return raw_value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class Settings:
     """Immutable application settings loaded from environment variables."""
@@ -60,9 +68,10 @@ class Settings:
     chunk_overlap: int = _get_int_env("CHUNK_OVERLAP", 150)
     top_k_results: int = _get_int_env("TOP_K_RESULTS", 4)
 
-    # Upload validation limits
+    # Upload validation & persistence
     max_file_size_mb: int = _get_int_env("MAX_FILE_SIZE_MB", 20)
     allowed_extensions: tuple[str, ...] = (".pdf",)
+    persist_vector_store: bool = _get_bool_env("PERSIST_VECTOR_STORE", False)
 
     # Logging
     log_level: str = os.getenv("LOG_LEVEL", "INFO").strip().upper() or "INFO"
@@ -78,6 +87,7 @@ class Settings:
         placeholder_values = {
             "",
             "your_gemini_api_key_here",
+            "your_api_key_here",
             "YOUR_GEMINI_API_KEY",
         }
         return self.gemini_api_key not in placeholder_values
@@ -105,6 +115,7 @@ def get_settings() -> Settings:
         chunk_overlap=_get_int_env("CHUNK_OVERLAP", 150),
         top_k_results=_get_int_env("TOP_K_RESULTS", 4),
         max_file_size_mb=_get_int_env("MAX_FILE_SIZE_MB", 20),
+        persist_vector_store=_get_bool_env("PERSIST_VECTOR_STORE", False),
         log_level=os.getenv("LOG_LEVEL", "INFO").strip().upper() or "INFO",
     )
 

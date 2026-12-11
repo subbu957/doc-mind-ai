@@ -29,6 +29,8 @@ def test_project_structure_exists() -> None:
         BASE_DIR / "data" / "uploads",
         BASE_DIR / "data" / "vector_store",
         BASE_DIR / "assets" / "style.css",
+        BASE_DIR / "Dockerfile",
+        BASE_DIR / "render.yaml",
     ]
     for path in expected_paths:
         assert path.exists(), f"Missing expected project path: {path}"
@@ -81,8 +83,13 @@ def test_settings_defaults_and_api_key_validation(monkeypatch) -> None:
     assert loaded.max_file_size_bytes == 20 * 1024 * 1024
 
     monkeypatch.setenv("GEMINI_API_KEY", "dummy-test-key-value-123")
+    monkeypatch.delenv("PERSIST_VECTOR_STORE", raising=False)
     loaded_with_key = get_settings()
     assert loaded_with_key.has_valid_api_key is True
+    assert loaded_with_key.persist_vector_store is False
+
+    monkeypatch.setenv("PERSIST_VECTOR_STORE", "true")
+    assert get_settings().persist_vector_store is True
 
 
 def test_ensure_directories_creates_runtime_folders(tmp_path: Path) -> None:
